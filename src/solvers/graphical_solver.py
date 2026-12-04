@@ -77,7 +77,7 @@ class _NormalizedCondition:
         return is_zero(val, eps=tol)
 
 
-class GraphicalSolver(BaseSolver):
+class GraphicalSolver(BaseSolver[LPProblem, SolverResult]):
     """Solver educativo desde cero para Programación Lineal en R^2 por Método Gráfico.
 
     Resuelve problemas con exactamente dos variables de decisión (x1, x2), soportando

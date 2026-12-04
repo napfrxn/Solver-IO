@@ -1,24 +1,26 @@
-"""Clase base abstracta para el algoritmo de resolución de Programación Lineal en 2D."""
+"""Clase base abstracta para los algoritmos de resolución matemática del sistema."""
 
 from abc import ABC, abstractmethod
+from typing import Generic, TypeVar
 
-from src.domain.models import LPProblem, SolverResult
+ProblemT = TypeVar("ProblemT")
+ResultT = TypeVar("ResultT")
 
 
-class BaseSolver(ABC):
-    """Contrato base para el motor de resolución gráfica en R^2."""
+class BaseSolver(ABC, Generic[ProblemT, ResultT]):
+    """Contrato base genérico para los motores de resolución matemática."""
 
     @abstractmethod
-    def solve(self, problem: LPProblem) -> SolverResult:
-        """Resuelve el problema de programación lineal bidimensional dado.
+    def solve(self, problem: ProblemT) -> ResultT:
+        """Resuelve el problema matemático estructurado dado.
 
         Args:
-            problem: Modelo del problema en 2 variables a optimizar.
+            problem: Instancia validada del modelo de dominio a resolver.
 
         Returns:
-            SolverResult con estado, punto óptimo, vértices, rectas frontera y pasos.
+            Resultado estructurado con solución óptima y trazabilidad paso a paso.
 
         Raises:
-            SolverDomainError: Si ocurre un error en la formulación o cálculo geométrico.
+            SolverDomainError: Si ocurre un error en la formulación o cálculo.
         """
         raise NotImplementedError

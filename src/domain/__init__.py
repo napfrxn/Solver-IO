@@ -1,4 +1,4 @@
-"""Capa de Dominio de Programación Lineal en 2D (Método Gráfico)."""
+"""Capa de Dominio de Programación Lineal 2D y Programación Dinámica (Diligencia)."""
 
 from src.domain.enums import (
     ConstraintSense,
@@ -22,6 +22,14 @@ from src.domain.models import (
     Variable,
     VertexEvaluation,
 )
+from src.domain.stagecoach import (
+    CandidateTransitionEval,
+    StagecoachProblem,
+    StagecoachResult,
+    StageDPTable,
+    StageTransition,
+    StateDPDecision,
+)
 
 __all__ = [
     "ConstraintSense",
@@ -40,4 +48,10 @@ __all__ = [
     "VertexEvaluation",
     "GraphicalStep",
     "SolverResult",
+    "StageTransition",
+    "StagecoachProblem",
+    "CandidateTransitionEval",
+    "StateDPDecision",
+    "StageDPTable",
+    "StagecoachResult",
 ]
