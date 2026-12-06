@@ -344,17 +344,19 @@ El diagrama completo, las ADRs y las reglas de dependencia están en [`docs/arqu
 Condición terminal:
 
 $$
-f_{N+1}^*(\text{destino}) = 0
+f_{N+1}^{\ast}(\text{destino}) = 0
 $$
 
-Ecuación de Bellman para $t = N, \dots, 1$:
+Ecuación de Bellman para $t = N, \dots, 1$, en minimización:
 
 $$
-f_t(s_t) =
-\begin{cases}
-\displaystyle \min_{x_t}\left\{ c(s_t, x_t) + f_{t+1}^*(x_t) \right\} & \text{minimización} \\[6pt]
-\displaystyle \max_{x_t}\left\{ c(s_t, x_t) + f_{t+1}^*(x_t) \right\} & \text{maximización}
-\end{cases}
+f_t(s_t) = \min_{x_t} \lbrace c(s_t, x_t) + f_{t+1}^{\ast}(x_t) \rbrace
+$$
+
+En maximización:
+
+$$
+f_t(s_t) = \max_{x_t} \lbrace c(s_t, x_t) + f_{t+1}^{\ast}(x_t) \rbrace
 $$
 
 Las decisiones óptimas empatadas se conservan y luego se reconstruyen todas las rutas mediante DFS.

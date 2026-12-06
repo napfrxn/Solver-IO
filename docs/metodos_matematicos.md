@@ -11,12 +11,17 @@ Este documento describe los fundamentos matemáticos y la lógica de cálculo im
 Un problema de Programación Lineal con dos variables de decisión se escribe como:
 
 $$
-\begin{aligned}
-\text{Optimizar } Z &= c_1 x_1 + c_2 x_2 \\
-\text{sujeto a } a_{i1} x_1 + a_{i2} x_2 &\le,\ \ge,\ = b_i, \quad i = 1, \dots, m \\
-x_1 &\in \text{signo}_1 \\
-x_2 &\in \text{signo}_2
-\end{aligned}
+\text{Optimizar } Z = c_1 x_1 + c_2 x_2
+$$
+
+sujeto a
+
+$$
+a_{i1} x_1 + a_{i2} x_2 \le,\ \ge,\ = b_i, \quad i = 1, \dots, m
+$$
+
+$$
+x_1 \in \text{signo}_1, \qquad x_2 \in \text{signo}_2
 $$
 
 donde:
@@ -49,10 +54,7 @@ En el solver, las fronteras de signo se etiquetan como `Eje <variable> = 0` y se
 Para cada par de rectas no paralelas $p$ y $q$:
 
 $$
-\begin{cases}
-a_{p1}x_1 + a_{p2}x_2 = b_p \\
-a_{q1}x_1 + a_{q2}x_2 = b_q
-\end{cases}
+a_{p1}x_1 + a_{p2}x_2 = b_p, \qquad a_{q1}x_1 + a_{q2}x_2 = b_q
 $$
 
 El determinante es:
@@ -118,13 +120,9 @@ $$
 
 Una dirección $\mathbf{d} = (d_1, d_2) \neq \mathbf{0}$ es una **dirección de recesión** si moverse en esa dirección no viola ninguna restricción:
 
-$$
-\begin{aligned}
-a_{i1}d_1 + a_{i2}d_2 &\le 0 && \text{si la restricción es } \le \\
-a_{i1}d_1 + a_{i2}d_2 &\ge 0 && \text{si la restricción es } \ge \\
-a_{i1}d_1 + a_{i2}d_2 &= 0 && \text{si la restricción es } =
-\end{aligned}
-$$
+- Si la restricción es $\le$: $a_{i1}d_1 + a_{i2}d_2 \le 0$.
+- Si la restricción es $\ge$: $a_{i1}d_1 + a_{i2}d_2 \ge 0$.
+- Si la restricción es $=$: $a_{i1}d_1 + a_{i2}d_2 = 0$.
 
 El solver construye candidatos a partir de:
 
@@ -137,12 +135,8 @@ Las direcciones válidas se normalizan, se deduplican y se ordenan por ángulo. 
 
 Una región puede ser geométricamente abierta y aun así tener un óptimo finito. Por eso el estado `UNBOUNDED` no se deduce solo de `is_region_bounded`, sino de la existencia de una dirección de recesión que mejore indefinidamente $Z$:
 
-$$
-\begin{cases}
-c_1 d_1 + c_2 d_2 > 0 & \text{para maximización} \\
-c_1 d_1 + c_2 d_2 < 0 & \text{para minimización}
-\end{cases}
-$$
+- Para maximización: $c_1 d_1 + c_2 d_2 > 0$.
+- Para minimización: $c_1 d_1 + c_2 d_2 < 0$.
 
 ### 1.8 Múltiples óptimos
 
@@ -219,17 +213,19 @@ Para una etapa de decisión $t \in \{1, \dots, N\}$:
 La condición terminal es:
 
 $$
-f_{N+1}^*(\text{destino}) = 0
+f_{N+1}^{\ast}(\text{destino}) = 0
 $$
 
-Para $t = N, N-1, \dots, 1$:
+Para $t = N, N-1, \dots, 1$, en minimización:
 
 $$
-f_t(s_t) =
-\begin{cases}
-\displaystyle \min_{x_t}\left\{ c(s_t, x_t) + f_{t+1}^*(x_t) \right\} & \text{minimización} \\[6pt]
-\displaystyle \max_{x_t}\left\{ c(s_t, x_t) + f_{t+1}^*(x_t) \right\} & \text{maximización}
-\end{cases}
+f_t(s_t) = \min_{x_t} \lbrace c(s_t, x_t) + f_{t+1}^{\ast}(x_t) \rbrace
+$$
+
+En maximización:
+
+$$
+f_t(s_t) = \max_{x_t} \lbrace c(s_t, x_t) + f_{t+1}^{\ast}(x_t) \rbrace
 $$
 
 Solo se consideran transiciones existentes desde $s_t$. Si un estado $x_t$ no tiene ruta hasta el destino, su valor $f_{t+1}^*(x_t)$ es `None` y la transición se marca como inalcanzable.
